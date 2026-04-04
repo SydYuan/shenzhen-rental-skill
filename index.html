@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深圳租房推荐 - 预算2000以下</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #F96B18;
+    --brand-50: #FEF5F0;
+    --brand-100: #FFECB8;
+    --brand-500: #F96B18;
+    --brand-600: #EA661F;
+    --neutral-50: #FCFCFE;
+    --neutral-100: #F7F7F7;
+    --neutral-200: #F5F5F5;
+    --neutral-300: #E8EAED;
+    --neutral-400: #C8CBD2;
+    --neutral-500: #AEB3BE;
+    --neutral-600: #888C95;
+    --neutral-700: #56575B;
+    --neutral-800: #333333;
+    --neutral-900: #1D2124;
+    --surface-white: #FFFFFF;
+    --surface-gray: #F7F7F7;
+    --border-default: #E8EAED;
+    --green-50: #EDFDF5;
+    --green-500: #07AB4C;
+    --green-400: #3FCD6E;
+    --red-50: #FFF0EE;
+    --red-400: #FD5F53;
+    --red-500: #F3413B;
+    --orange-50: #FEF5F0;
+    --orange-100: #FFECB8;
+    --blue-50: #EBF7FF;
+    --blue-500: #0089FF;
+    --purple-50: #FBF6FF;
+    --purple-500: #9C68FF;
+    --shadow-sm: 0px 1px 3px rgba(0,0,0,0.04), 0px 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0px 4px 22px -1px rgba(0,0,0,0.08), 0px 0px 8px rgba(0,0,0,0.04), inset 0px 0px 0px 1px rgba(230,230,230,1);
+    --shadow-lg: 0px 8px 32px rgba(0,0,0,0.08), 0px 2px 12px rgba(0,0,0,0.04), inset 0px 0px 0px 1px rgba(230,230,230,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--surface-gray);
+    color: var(--neutral-800);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "LNUM", "TNUM";
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+  /* Header - Clean, no orange fill */
+  .header {
+    background: var(--surface-white);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand) 0%, #FFC53D 50%, var(--purple-500) 100%);
+  }
+  .header h1 {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 700;
+    letter-spacing: -0.56px;
+    color: var(--neutral-900);
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0.14px;
+    color: var(--neutral-600);
+  }
+  .header .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .header .tag {
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.24px;
+    border: 1px solid var(--neutral-200);
+  }
+
+  /* Score Legend */
+  .score-legend {
+    background: var(--surface-white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-sm);
+  }
+  .score-legend h3 {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    letter-spacing: -0.28px;
+    color: var(--neutral-900);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-legend h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--brand);
+    border-radius: 2px;
+  }
+  .score-legend table { width: 100%; border-collapse: collapse; }
+  .score-legend th, .score-legend td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--neutral-100);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .score-legend th {
+    font-weight: 700;
+    color: var(--neutral-600);
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.24px;
+    text-transform: uppercase;
+  }
+  .score-legend td { color: var(--neutral-800); }
+  .score-legend tr:last-child td { border-bottom: none; }
+
+  /* District */
+  .district { margin-bottom: 32px; }
+  .district-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .district-header h2 {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: -0.40px;
+    color: var(--neutral-900);
+  }
+  .district-header .badge {
+    background: var(--neutral-100);
+    color: var(--neutral-600);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12px;
+  }
+  .district-header .badge.dist {
+    background: var(--brand-50);
+    color: var(--brand-600);
+  }
+  .district-desc {
+    padding: 0 0 16px 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--neutral-600);
+    margin-bottom: 12px;
+  }
+
+  /* Table */
+  .listing-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface-white);
+    border-radius: 12px;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .listing-table thead th {
+    background: var(--neutral-50);
+    padding: 11px 14px;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--neutral-500);
+    font-weight: 700;
+    letter-spacing: 0.24px;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--border-default);
+    white-space: nowrap;
+  }
+  .listing-table tbody td {
+    padding: 14px;
+    border-bottom: 1px solid var(--neutral-100);
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--neutral-800);
+  }
+  .listing-table tbody tr { transition: background 0.12s ease; }
+  .listing-table tbody tr:hover { background: var(--brand-50); }
+  .listing-table tbody tr:last-child td { border-bottom: none; }
+
+  /* Rank Badge */
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12px;
+  }
+  .rank-1 { background: var(--brand-50); color: var(--brand); border: 1px solid var(--brand-100); }
+  .rank-2 { background: var(--neutral-100); color: var(--neutral-700); border: 1px solid var(--neutral-200); }
+  .rank-3 { background: var(--purple-50); color: var(--purple-500); border: 1px solid rgba(156,104,255,0.15); }
+  .rank-other { background: var(--neutral-50); color: var(--neutral-500); border: 1px solid var(--neutral-200); }
+
+  .name-cell { font-weight: 700; color: var(--neutral-900); font-size: 13px; }
+
+  /* Score Pill */
+  .score-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12px;
+    min-width: 42px;
+  }
+  .score-high { background: var(--green-50); color: var(--green-500); }
+  .score-mid { background: var(--orange-50); color: var(--brand); }
+  .score-low { background: var(--red-50); color: var(--red-400); }
+
+  /* Score Bar */
+  .score-bar-cell { min-width: 120px; }
+  .mini-bar { display: flex; gap: 3px; align-items: center; }
+  .mini-bar .seg {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--neutral-200);
+    flex: 1;
+  }
+  .mini-bar .seg.filled { background: var(--brand); }
+
+  /* Image */
+  .img-cell { width: 150px; }
+  .img-cell img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    border: 1px solid var(--border-default);
+  }
+  .img-cell .img-placeholder {
+    width: 140px;
+    height: 100px;
+    border-radius: 8px;
+    background: var(--neutral-100);
+    border: 1px dashed var(--neutral-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-400);
+    font-size: 11px;
+    letter-spacing: 0.12px;
+    font-weight: 500;
+  }
+
+  /* Tags */
+  .tag-sm {
+    display: inline-block;
+    background: var(--neutral-100);
+    color: var(--neutral-600);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    border: 1px solid var(--neutral-200);
+  }
+  .tag-moto { background: var(--orange-50); color: var(--brand); border-color: var(--orange-100); }
+  .tag-warn { background: var(--red-50); color: var(--red-500); border-color: rgba(243,65,59,0.15); }
+
+  /* Link Button */
+  .link-btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--brand);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12px;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid var(--brand);
+    transition: all 0.15s ease;
+  }
+  .link-btn:hover { background: var(--brand); color: #fff; }
+
+  /* Tips */
+  .tips {
+    background: var(--surface-white);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 32px;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-sm);
+  }
+  .tips h3 {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: -0.32px;
+    color: var(--neutral-900);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tips h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 18px;
+    background: var(--brand);
+    border-radius: 2px;
+  }
+  .tips h4 {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+    letter-spacing: -0.26px;
+    color: var(--neutral-800);
+    margin-top: 16px;
+    margin-bottom: 8px;
+    padding-left: 12px;
+    border-left: 2px solid var(--neutral-300);
+  }
+  .tips ul { padding-left: 20px; }
+  .tips li {
+    margin-bottom: 5px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--neutral-700);
+  }
+  .tips li strong { color: var(--neutral-900); font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .img-cell { display: none; }
+    .container { padding: 16px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>深圳租房推荐</h1>
+  <p>预算 2000 元以下 · 通勤南山达实大厦 · 干净无蟑螂</p>
+  <div class="tags">
+    <span class="tag">💰 2000以下</span>
+    <span class="tag">📍 达实大厦 ~8km</span>
+    <span class="tag">🧹 干净无蟑螂</span>
+    <span class="tag">🏠 单间</span>
+  </div>
+</div>
+
+<div class="score-legend">
+  <h3>评分维度</h3>
+  <table>
+    <tr><th>维度</th><th>权重</th><th>说明</th></tr>
+    <tr><td>通勤便利度</td><td>30%</td><td>到达实大厦的距离/时间，道路友好度</td></tr>
+    <tr><td>价格性价比</td><td>25%</td><td>2000以下预算的匹配度</td></tr>
+    <tr><td>环境卫生</td><td>20%</td><td>干净程度、蟑螂风险、楼龄、绿化</td></tr>
+    <tr><td>周边配套</td><td>15%</td><td>超市、餐厅、医院、公园</td></tr>
+    <tr><td>交通便利度</td><td>10%</td><td>地铁、公交、道路</td></tr>
+  </table>
+</div>
+
+<!-- ==================== 南山区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>南山区</h2>
+    <span class="badge dist">距达实大厦 3-8km</span>
+    <span class="badge">8 个房源</span>
+  </div>
+  <div class="district-desc">
+    科技园和互联网公司集中地，达实大厦就在南山。配套成熟、地铁密集，是深圳租房最热门的区域。2000以下选择有限，主要集中在城中村，但胜在离上班近，通勤 5-15 分钟。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th class="score-bar-cell">评分明细</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-1">1</span></td>
+        <td class="name-cell">茶光村（新楼区）</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1600-2000</td>
+        <td><span class="score-pill score-high">8.2</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:9"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td><span class="tag-sm">5/7号线</span><span class="tag-sm">新楼干净</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/68718073-5157-42df-99d4-dca08fd64ba0/1000x637c.jpg" alt="茶光村" loading="lazy"></td>
+        <td><a class="link-btn" href="http://sz.zu.fang.com/chuzu/3_246767016_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-2">2</span></td>
+        <td class="name-cell">珠光苑</td>
+        <td>小区</td>
+        <td>2000</td>
+        <td>电梯</td>
+        <td>1800-2200</td>
+        <td><span class="score-pill score-high">7.9</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td><span class="tag-sm">正规小区</span><span class="tag-sm">绿化好</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2025_2/14/M13/46/6c10c3-3e9c-4300-986a-c7bd2202f742.jpg" alt="珠光苑" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246830857.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-3">3</span></td>
+        <td class="name-cell">珠光村东区</td>
+        <td>城中村</td>
+        <td>2015-2020</td>
+        <td>电梯/步梯</td>
+        <td>1500-2000</td>
+        <td><span class="score-pill score-high">7.7</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td><span class="tag-sm">7号线珠光站</span><span class="tag-sm">环境较好</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/62a6c3f1-2dbb-4fbd-9003-3372385f3b59/1000x637c.jpg" alt="珠光村东区" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">4</span></td>
+        <td class="name-cell">大新村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1500-2000</td>
+        <td><span class="score-pill score-high">7.5</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7.5"></div></div></td>
+        <td><span class="tag-sm">1号线大新站</span><span class="tag-sm">~10min</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/sfb/houseverfiy/2026_3/29/M18/6/f8d45bf5-24e1-4938-a70c-9647556f1e3e/510x510c.jpg" alt="大新村" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_247497175.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">7</span></td>
+        <td class="name-cell">新围村</td>
+        <td>城中村</td>
+        <td>2012-2020</td>
+        <td>电梯/步梯</td>
+        <td>1300-1800</td>
+        <td><span class="score-pill score-mid">6.7</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:9"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">靠近西丽湖</span><span class="tag-sm">便宜</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/b1a06ea6-0ae9-451b-9cfb-2ad721899075/1000x637c.jpg" alt="新围村" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">10</span></td>
+        <td class="name-cell">茶光村（老区）</td>
+        <td>城中村</td>
+        <td>2000-2010</td>
+        <td>步梯</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-mid">6.3</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8.5"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7.5"></div></div></td>
+        <td><span class="tag-sm">部分加装电梯</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/85b6f8ea-dbd7-44dd-814c-4d7c243f0a5b/1000x637c.jpg" alt="茶光村老区" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">11</span></td>
+        <td class="name-cell">珠光村西区</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-mid">6.2</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">部分新楼有电梯</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/96571c60-ba0b-4878-9564-0a6a99e98a3f/1000x637c.jpg" alt="珠光村西区" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">15</span></td>
+        <td class="name-cell">光前村</td>
+        <td>城中村</td>
+        <td>2008-2015</td>
+        <td>步梯</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-low">5.3</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8"></div><div class="seg" style="flex:4"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:6"></div></div></td>
+        <td><span class="tag-sm">西丽片区</span><span class="tag-sm">便宜但较旧</span></td>
+        <td class="img-cell"><div class="img-placeholder">暂无实拍</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 宝安区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>宝安区</h2>
+    <span class="badge dist">距达实大厦 10-15km</span>
+    <span class="badge">9 个房源</span>
+  </div>
+  <div class="district-desc">
+    深圳西部发展最快的区域，租金比南山低 20%-40%。<strong>西乡、坪洲一带沿宝安大道通勤非常顺畅</strong>，走宝安大道转深南大道，约 15-25 分钟到达实大厦。翻身、新安配套成熟，西乡、坪洲生活便利且价格便宜，是通勤的高性价比选择。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th class="score-bar-cell">评分明细</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">5</span></td>
+        <td class="name-cell">翻身村 45区</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1500-1900</td>
+        <td><span class="score-pill score-mid">7.3</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:9"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7.5"></div></div></td>
+        <td><span class="tag-sm">新改造公寓</span><span class="tag-sm">1/5/11号线</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">8</span></td>
+        <td class="name-cell">翻身村 47区</td>
+        <td>城中村</td>
+        <td>2015-2020</td>
+        <td>电梯/步梯</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-mid">6.5</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">部分新楼带电梯</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">翻身中心大厦</td>
+        <td>公寓</td>
+        <td>2015</td>
+        <td>电梯</td>
+        <td>1800-2200</td>
+        <td><span class="score-pill score-mid">6.8</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">正规公寓</span><span class="tag-sm">超预算边缘</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">西乡 坪洲村</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1500-2200</td>
+        <td><span class="score-pill score-mid">7.0</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">1号线坪洲站</span><span class="tag-sm">~25min</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">坪洲五巷10号</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1600</td>
+        <td><span class="score-pill score-mid">7.1</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">1号线坪洲站</span><span class="tag-sm">30㎡ 一室一厅</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/fangapp-android/2026_3/6/M13/7/cf292222-09f4-4725-b223-dd4dda86d818/1000x637c.jpg" alt="坪洲五巷10号" loading="lazy"></td>
+        <td><a class="link-btn" href="http://zu.sz.soufun.com/chuzu/1_52779451_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">12</span></td>
+        <td class="name-cell">上川村</td>
+        <td>城中村</td>
+        <td>2012-2019</td>
+        <td>步梯为主</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-mid">6.0</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6.5"></div></div></td>
+        <td><span class="tag-sm">12号线</span><span class="tag-sm">性价比高</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">14</span></td>
+        <td class="name-cell">流塘村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯</td>
+        <td>1100-1500</td>
+        <td><span class="score-pill score-low">5.5</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:9"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:5.5"></div></div></td>
+        <td><span class="tag-sm">便宜</span><span class="tag-sm">较旧</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">新安街道 农民房</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1200-1700</td>
+        <td><span class="score-pill score-mid">6.3</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:6.5"></div></div></td>
+        <td><span class="tag-sm">散盘多</span><span class="tag-sm">需实地看</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">西乡 固戍村</td>
+        <td>城中村</td>
+        <td>2012-2020</td>
+        <td>步梯为主</td>
+        <td>1200-1800</td>
+        <td><span class="score-pill score-mid">6.2</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6.5"></div></div></td>
+        <td><span class="tag-sm">1号线固戍站</span><span class="tag-sm">便宜</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 龙华区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>龙华区</h2>
+    <span class="badge dist">距达实大厦 12-15km</span>
+    <span class="badge">4 个房源</span>
+  </div>
+  <div class="district-desc">
+    被称为"福田后花园"，4号线直达福田。民治、白石龙一带离南山也不远，走南坪快速约 15-20 分钟。城中村和公寓选择多，性价比不错。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th class="score-bar-cell">评分明细</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">6</span></td>
+        <td class="name-cell">白石龙村</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1500-2000</td>
+        <td><span class="score-pill score-mid">6.8</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7.5"></div></div></td>
+        <td><span class="tag-sm">4号线白石龙站</span><span class="tag-sm">新楼带电梯</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2024_12/13/M16/7/a8440c89-bf5b-46d7-8257-c816de82e873.jpg" alt="白石龙村" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246831135.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">9</span></td>
+        <td class="name-cell">白石龙二区</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1600-2000</td>
+        <td><span class="score-pill score-mid">6.5</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td><span class="tag-sm">较新改造区域</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2024_12/13/M16/7/a9a78c93-75d1-462e-bb72-48cbb2cf3e6a.jpg" alt="白石龙二区" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246831135.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">13</span></td>
+        <td class="name-cell">民治村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-low">5.8</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:6"></div></div></td>
+        <td><span class="tag-sm">生活便利</span><span class="tag-sm">较热闹</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956098/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">16</span></td>
+        <td class="name-cell">樟坑村</td>
+        <td>城中村</td>
+        <td>2012-2020</td>
+        <td>步梯为主</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-low">5.2</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:5"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:5"></div><div class="seg filled" style="flex:5.5"></div></div></td>
+        <td><span class="tag-sm">近深圳北站</span><span class="tag-sm">便宜</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956098/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 罗湖区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>罗湖区</h2>
+    <span class="badge dist">距达实大厦 20-25km</span>
+    <span class="badge">3 个房源</span>
+  </div>
+  <div class="district-desc">
+    深圳老城区，生活气息浓厚，租金相对便宜。但离南山较远，通勤约 30-40 分钟，不太推荐，除非预算特别紧张。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th class="score-bar-cell">评分明细</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">黄贝岭村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1300-1800</td>
+        <td><span class="score-pill score-low">5.0</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg" style="flex:4"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div></div></td>
+        <td><span class="tag-sm">3/5号线</span><span class="tag-sm">生活便利</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">布心村</td>
+        <td>城中村</td>
+        <td>2008-2015</td>
+        <td>步梯</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-low">4.8</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg" style="flex:3.5"></div><div class="seg filled" style="flex:8"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:5.5"></div></div></td>
+        <td><span class="tag-sm">5/7号线</span><span class="tag-sm">便宜</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">笋岗村</td>
+        <td>城中村</td>
+        <td>2005-2015</td>
+        <td>步梯为主</td>
+        <td>1200-1700</td>
+        <td><span class="score-pill score-low">4.7</span></td>
+        <td class="score-bar-cell"><div class="mini-bar"><div class="seg" style="flex:3.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:5.5"></div><div class="seg filled" style="flex:5.5"></div></div></td>
+        <td><span class="tag-sm">7号线</span><span class="tag-sm">批发市场多</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tips">
+  <h3>租房注意事项</h3>
+  <h4>中介费</h4>
+  <ul>
+    <li><strong>城中村直租</strong>（楼下招租电话）：无中介费</li>
+    <li><strong>豆瓣/闲鱼转租</strong>：无中介费</li>
+    <li><strong>链家/贝壳</strong>：通常半个月租金</li>
+    <li><strong>自如等品牌公寓</strong>：无中介费，但收约 10% 服务费/月</li>
+  </ul>
+  <h4>押金</h4>
+  <ul>
+    <li>最常见：<strong>押二付一</strong>（签约时交 2个月押金 + 1个月租金）</li>
+    <li>城中村可谈：<strong>押一付一</strong></li>
+    <li>退房时结清水电、确认无损坏，<strong>押金应全额退还</strong></li>
+  </ul>
+  <h4>防坑提醒</h4>
+  <ul>
+    <li>签约时把房间每个角落拍照/录视频，发给房东确认</li>
+    <li>检查空调、热水器、洗衣机、马桶是否正常工作</li>
+    <li>合同里写清楚押金退还条件</li>
+    <li>城中村水电费：水 6-8 元/吨、电 1.2-1.5 元/度</li>
+    <li>选 5 楼以上房间，蟑螂少很多</li>
+    <li>不要没看房就交定金</li>
+  </ul>
+  <h4>通勤提示</h4>
+  <ul>
+    <li><strong>南山片区</strong>（茶光/珠光/大新）：5-15 分钟，距离 3-8km，走沙河西路/留仙大道/深南大道</li>
+    <li><strong>宝安片区</strong>（翻身/西乡/坪洲）：15-25 分钟，距离 10-15km，沿宝安大道转深南大道，路况好</li>
+    <li><strong>龙华片区</strong>（白石龙/民治）：15-20 分钟，距离 12-15km，走南坪快速/新区大道</li>
+    <li><strong>罗湖片区</strong>：30-40 分钟，距离 20-25km，走滨河大道/深南大道，不推荐</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>
