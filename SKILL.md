@@ -37,7 +37,7 @@ Ask the user the following questions. You don't need to ask all at once — a co
    - 是否养宠物？(have pets?)
    - 是否经常做饭？(cook often — needs kitchen)
 6. **交通偏好 (Transport preference)**:
-   - 主要靠地铁/公交/骑电动车/开车？(main transport mode)
+   - 主要靠地铁/公交/骑摩托/开车？(main transport mode)
    - **可接受的最大通勤时间？**（如30分钟、45分钟、1小时——这个很关键，直接决定能推荐多远的区域）
    - **可接受的最远通勤距离？**（如10公里以内、20公里都行——有些用户时间灵活但距离敏感，反之亦然）
    - 是否接受换乘？(OK with transfers on metro?)
@@ -45,7 +45,7 @@ Ask the user the following questions. You don't need to ask all at once — a co
    - 是否需要精装修/家电齐全？(need furnished with appliances?)
    - 对楼层有要求吗？(floor preference? 高楼层蟑螂少但步梯累)
 8. **特殊要求 (Special requirements)** — 主动询问以下各项，用户可能没想到但很重要：
-   - 是否需要停车位？(need parking? 电动车停车还是汽车？)
+   - 是否需要停车位？(need parking? 摩托/电动车停车还是汽车？)
    - 是否有电梯要求？(elevator needed? 步梯超过5楼很多人不接受)
    - 是否介意城中村/小区/公寓？(urban village vs residential compound vs apartment building)
    - 对卫生条件的硬性要求？(如不能有蟑螂、必须独立卫浴、必须能晒衣服)
@@ -97,10 +97,10 @@ Use the following knowledge to make recommendations. This is a general guide —
 
 ### 宝安区 (Bao'an District)
 
-- **特点**: 发展快，租金相对便宜，适合预算有限的人
+- **特点**: 发展快，租金相对便宜，适合预算有限的人。**西乡、坪洲一带沿宝安大道骑摩托到南山非常顺畅**
 - **热门区域**:
   - **宝安中心/翻身**: 发展好，单间 2000-3500，1号线/5号线/11号线
-  - **坪洲/西乡**: 性价比不错，单间 1500-2800，1号线
+  - **坪洲/西乡**: 性价比不错，单间 1500-2800，1号线，**骑摩托通勤友好**
   - **固戍/后瑞**: 便宜，单间 1200-2200，1号线
   - **沙井/福永**: 较远但很便宜，单间 800-1800，11号线
 - **地铁线路**: 1号线、5号线、11号线、12号线
@@ -137,7 +137,7 @@ Score each recommended area on a 1-10 scale across these dimensions, then calcul
 
 | Dimension | Weight | What it measures |
 |---|---|---|
-| **通勤便利度** | 30% | Distance/time to workplace, metro access, e-bike friendliness |
+| **通勤便利度** | 30% | Distance/time to workplace, road access, motorcycle friendliness |
 | **价格性价比** | 25% | How well the area's rent range fits the user's budget |
 | **环境卫生** | 20% | Cleanliness, pest issues, building age, greenery |
 | **周边配套** | 15% | Supermarkets, restaurants, hospitals, parks nearby |
@@ -158,18 +158,15 @@ After gathering the user's requirements:
 
 1. **Identify the key constraints**: budget, commute location, room type
 2. **Find the best-fit areas** based on:
-   - Commute: prioritize areas within 30-45 min of their workplace via their preferred transport
+   - Commute: prioritize areas within the user's acceptable distance/time via their preferred transport
    - Budget: match areas where the average rent fits their budget
    - Lifestyle: match neighborhood characteristics to their preferences
-3. **Present 3-5 recommendations** with:
-   - Area name and district
-   - Estimated rent range for their room type
-   - Commute time to their workplace
-   - Key pros and cons
-   - Nearby metro lines and amenities
-   - Type of housing available (城中村/小区/公寓)
-   - **综合评分** (weighted score out of 10) with breakdown by dimension
-   - Sort all recommendations by 综合评分 in descending order
+3. **Present recommendations organized by district** with:
+   - **Each district gets its own section** with a brief introduction and the **distance to the user's workplace** displayed prominently
+   - Within each district, list all matching areas sorted by 综合评分 descending
+   - For each area include: name, type, building year, elevator/stairs, rent range, score with breakdown, tags (e.g., 🏍️ 骑摩托友好), and image if available
+   - Use a **table format** with images inline in the same row as the listing
+   - Include links to actual listings (房天下, 贝壳, etc.) when available
 4. **Provide actionable next steps**:
    - Suggest platforms to search: 贝壳找房、自如、链家、豆瓣租房小组、闲鱼
    - Give specific search tips for the recommended areas
@@ -177,28 +174,26 @@ After gathering the user's requirements:
 
 ## Output Format
 
-Present recommendations in this format:
+Present recommendations grouped by district. Each district section follows this structure:
 
 ```
-## 推荐区域：[Area Name]
+## 🏙️ [District Name] — 距[Workplace] [X-Y]km
 
-| 项目 | 详情 |
-|------|------|
-| 区域 | [District] - [Area] |
-| 预估租金 | [Range] 元/月 ([Room type]) |
-| 通勤时间 | [Time] 到 [Workplace] |
-| 地铁线路 | [Lines] |
-| 住房类型 | [城中村/小区/公寓] |
+[District introduction: characteristics, why it might suit the user, commute info]
 
-### 优点
-- ...
-
-### 缺点
-- ...
-
-### 周边配套
-- ...
+| 排名 | 小区/楼房 | 类型 | 年代 | 电梯 | 租金 | 评分 | 评分明细 | 备注 | 实拍图 | 链接 |
+|------|-----------|------|------|------|------|------|----------|------|--------|------|
+| 1 | 茶光村（新楼区） | 城中村 | 2018-2023 | 电梯 | 1600-2000 | 8.2 | [progress bar] | 🏍️ 骑摩托友好 | [image] | [link] |
 ```
+
+After all district tables, include:
+
+- **📸 房源实拍图** — A gallery section with larger images of the top recommended listings
+- **⚠️ 租房注意事项** — Include rental tips covering:
+  - 中介费 (agency fees — 城中村直租/豆瓣闲鱼无中介费，链家/贝壳半个月)
+  - 押金 (deposit — 押二付一最常见，城中村可谈押一付一，退房应全额退还)
+  - 防坑提醒 (scam prevention — 拍照留证、检查设备、合同写明、水电费标准、选5楼以上防蟑螂、不看房不交定金)
+  - 通勤提示 (commute tips — motorcycle-friendly routes, distance estimates per district)
 
 ## Important Notes
 
@@ -206,5 +201,8 @@ Present recommendations in this format:
 - Remind users to visit in person before signing
 - Warn about common rental scams and what to watch out for
 - If the user's budget is very low for their requirements, suggest alternatives (shared housing, further areas, urban villages)
-- If the user provides a specific company or building name, use your knowledge of Shenzhen geography to estimate commute times from different areas
-- For commute time estimates, assume metro during rush hour as the baseline unless the user specifies otherwise
+- If the user provides a specific company or building name, use your knowledge of Shenzhen geography to estimate commute times and distances from different areas
+- For commute estimates, use the user's stated transport mode as the baseline
+- **When the user rides a motorcycle**, note that 宝安/西乡/坪洲 areas along 宝安大道 are particularly motorcycle-friendly with good road conditions
+- **Always include distance to workplace** (in km) for each district, not just commute time
+- **Use HTML output** when possible for better visual presentation — it supports inline images, styled score bars, and responsive tables. If HTML isn't feasible, use Markdown tables with image links
