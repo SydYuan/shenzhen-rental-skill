@@ -267,16 +267,11 @@
   .score-mid { background: var(--orange-50); color: var(--brand); }
   .score-low { background: var(--red-50); color: var(--red-400); }
 
-  /* Score Bar */
-  .score-bar-cell { min-width: 120px; }
-  .mini-bar { display: flex; gap: 3px; align-items: center; }
-  .mini-bar .seg {
-    height: 4px;
-    border-radius: 2px;
-    background: var(--neutral-200);
-    flex: 1;
-  }
-  .mini-bar .seg.filled { background: var(--brand); }
+  /* Info Cell (Commute) */
+  .info-cell { font-size: 12px; line-height: 16px; color: var(--neutral-700); white-space: nowrap; }
+  .info-cell .dist { font-weight: 700; color: var(--neutral-900); }
+  .info-cell .time { color: var(--brand); font-weight: 700; }
+  .info-cell .route { display: block; color: var(--neutral-500); font-size: 11px; margin-top: 2px; }
 
   /* Image */
   .img-cell { width: 150px; }
@@ -439,7 +434,7 @@
         <th>电梯</th>
         <th>租金(单间)</th>
         <th>评分</th>
-        <th class="score-bar-cell">评分明细</th>
+        <th style="width:120px">通勤</th>
         <th>备注</th>
         <th class="img-cell">实拍图</th>
         <th style="width:70px">链接</th>
@@ -454,7 +449,7 @@
         <td>电梯</td>
         <td>1600-2000</td>
         <td><span class="score-pill score-high">8.2</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:9"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td class="info-cell"><span class="dist">~5km</span> · <span class="time">~10min</span><span class="route">沙河西路直达</span></td>
         <td><span class="tag-sm">5/7号线</span><span class="tag-sm">新楼干净</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/68718073-5157-42df-99d4-dca08fd64ba0/1000x637c.jpg" alt="茶光村" loading="lazy"></td>
         <td><a class="link-btn" href="http://sz.zu.fang.com/chuzu/3_246767016_1.htm" target="_blank">查看</a></td>
@@ -467,7 +462,7 @@
         <td>电梯</td>
         <td>1800-2200</td>
         <td><span class="score-pill score-high">7.9</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td class="info-cell"><span class="dist">~5km</span> · <span class="time">~10min</span><span class="route">沙河西路/南坪</span></td>
         <td><span class="tag-sm">正规小区</span><span class="tag-sm">绿化好</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2025_2/14/M13/46/6c10c3-3e9c-4300-986a-c7bd2202f742.jpg" alt="珠光苑" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246830857.html" target="_blank">查看</a></td>
@@ -480,7 +475,7 @@
         <td>电梯/步梯</td>
         <td>1500-2000</td>
         <td><span class="score-pill score-high">7.7</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div></div></td>
+        <td class="info-cell"><span class="dist">~6km</span> · <span class="time">~12min</span><span class="route">沙河西路/南坪</span></td>
         <td><span class="tag-sm">7号线珠光站</span><span class="tag-sm">环境较好</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/62a6c3f1-2dbb-4fbd-9003-3372385f3b59/1000x637c.jpg" alt="珠光村东区" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
@@ -493,8 +488,8 @@
         <td>步梯为主</td>
         <td>1500-2000</td>
         <td><span class="score-pill score-high">7.5</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:7.5"></div></div></td>
-        <td><span class="tag-sm">1号线大新站</span><span class="tag-sm">~10min</span></td>
+        <td class="info-cell"><span class="dist">~3km</span> · <span class="time">~8min</span><span class="route">深南大道直达</span></td>
+        <td><span class="tag-sm">1号线大新站</span><span class="tag-sm">最近</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/sfb/houseverfiy/2026_3/29/M18/6/f8d45bf5-24e1-4938-a70c-9647556f1e3e/510x510c.jpg" alt="大新村" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_247497175.html" target="_blank">查看</a></td>
       </tr>
@@ -506,7 +501,7 @@
         <td>电梯/步梯</td>
         <td>1300-1800</td>
         <td><span class="score-pill score-mid">6.7</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:9"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td class="info-cell"><span class="dist">~7km</span> · <span class="time">~15min</span><span class="route">沙河西路/留仙大道</span></td>
         <td><span class="tag-sm">靠近西丽湖</span><span class="tag-sm">便宜</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/b1a06ea6-0ae9-451b-9cfb-2ad721899075/1000x637c.jpg" alt="新围村" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
@@ -519,7 +514,7 @@
         <td>步梯</td>
         <td>1300-1700</td>
         <td><span class="score-pill score-mid">6.3</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:8.5"></div><div class="seg filled" style="flex:8.5"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:7.5"></div></div></td>
+        <td class="info-cell"><span class="dist">~5km</span> · <span class="time">~10min</span><span class="route">沙河西路直达</span></td>
         <td><span class="tag-sm">部分加装电梯</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/85b6f8ea-dbd7-44dd-814c-4d7c243f0a5b/1000x637c.jpg" alt="茶光村老区" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
@@ -532,7 +527,7 @@
         <td>步梯为主</td>
         <td>1300-1700</td>
         <td><span class="score-pill score-mid">6.2</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7.5"></div><div class="seg filled" style="flex:8"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:6"></div><div class="seg filled" style="flex:7"></div></div></td>
+        <td class="info-cell"><span class="dist">~6km</span> · <span class="time">~12min</span><span class="route">沙河西路/南坪</span></td>
         <td><span class="tag-sm">部分新楼有电梯</span></td>
         <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/jpg/jjyapp-ios/all/2025-03-31/96571c60-ba0b-4878-9564-0a6a99e98a3f/1000x637c.jpg" alt="珠光村西区" loading="lazy"></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
@@ -545,7 +540,7 @@
         <td>步梯</td>
         <td>1200-1600</td>
         <td><span class="score-pill score-low">5.3</span></td>
-        <td class="score-bar-cell"><div class="mini-bar"><div class="seg filled" style="flex:7"></div><div class="seg filled" style="flex:8"></div><div class="seg" style="flex:4"></div><div class="seg" style="flex:5"></div><div class="seg filled" style="flex:6"></div></div></td>
+        <td class="info-cell"><span class="dist">~8km</span> · <span class="time">~15min</span><span class="route">沙河西路/留仙大道</span></td>
         <td><span class="tag-sm">西丽片区</span><span class="tag-sm">便宜但较旧</span></td>
         <td class="img-cell"><div class="img-placeholder">暂无实拍</div></td>
         <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956138/" target="_blank">查看</a></td>
@@ -574,7 +569,308 @@
         <th>电梯</th>
         <th>租金(单间)</th>
         <th>评分</th>
-        <th class="score-bar-cell">评分明细</th>
+        <th style="width:120px">通勤</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">5</span></td>
+        <td class="name-cell">翻身村 45区</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1500-1900</td>
+        <td><span class="score-pill score-mid">7.3</span></td>
+        <td class="info-cell"><span class="dist">~12km</span> · <span class="time">~20min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">新改造公寓</span><span class="tag-sm">1/5/11号线</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">8</span></td>
+        <td class="name-cell">翻身村 47区</td>
+        <td>城中村</td>
+        <td>2015-2020</td>
+        <td>电梯/步梯</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-mid">6.5</span></td>
+        <td class="info-cell"><span class="dist">~12km</span> · <span class="time">~20min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">部分新楼带电梯</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">翻身中心大厦</td>
+        <td>公寓</td>
+        <td>2015</td>
+        <td>电梯</td>
+        <td>1800-2200</td>
+        <td><span class="score-pill score-mid">6.8</span></td>
+        <td class="info-cell"><span class="dist">~12km</span> · <span class="time">~20min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">正规公寓</span><span class="tag-sm">超预算边缘</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/chuzu/3_247348329_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">西乡 坪洲村</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1500-2200</td>
+        <td><span class="score-pill score-mid">7.0</span></td>
+        <td class="info-cell"><span class="dist">~13km</span> · <span class="time">~22min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">1号线坪洲站</span><span class="tag-sm">性价比高</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">坪洲五巷10号</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1600</td>
+        <td><span class="score-pill score-mid">7.1</span></td>
+        <td class="info-cell"><span class="dist">~13km</span> · <span class="time">~22min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">1号线坪洲站</span><span class="tag-sm">30㎡ 一室一厅</span><span class="tag-sm tag-moto">🏍️ 骑摩托友好</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/viewimage/fangapp-android/2026_3/6/M13/7/cf292222-09f4-4725-b223-dd4dda86d818/1000x637c.jpg" alt="坪洲五巷10号" loading="lazy"></td>
+        <td><a class="link-btn" href="http://zu.sz.soufun.com/chuzu/1_52779451_1.htm" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">12</span></td>
+        <td class="name-cell">上川村</td>
+        <td>城中村</td>
+        <td>2012-2019</td>
+        <td>步梯为主</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-mid">6.0</span></td>
+        <td class="info-cell"><span class="dist">~11km</span> · <span class="time">~18min</span><span class="route">前进一路→南头关</span></td>
+        <td><span class="tag-sm">12号线</span><span class="tag-sm">性价比高</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">14</span></td>
+        <td class="name-cell">流塘村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯</td>
+        <td>1100-1500</td>
+        <td><span class="score-pill score-low">5.5</span></td>
+        <td class="info-cell"><span class="dist">~14km</span> · <span class="time">~25min</span><span class="route">前进一路→广深公路</span></td>
+        <td><span class="tag-sm">便宜</span><span class="tag-sm">较旧</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">新安街道 农民房</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1200-1700</td>
+        <td><span class="score-pill score-mid">6.3</span></td>
+        <td class="info-cell"><span class="dist">~10km</span> · <span class="time">~18min</span><span class="route">前进一路→南头关</span></td>
+        <td><span class="tag-sm">散盘多</span><span class="tag-sm">需实地看</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">西乡 固戍村</td>
+        <td>城中村</td>
+        <td>2012-2020</td>
+        <td>步梯为主</td>
+        <td>1200-1800</td>
+        <td><span class="score-pill score-mid">6.2</span></td>
+        <td class="info-cell"><span class="dist">~15km</span> · <span class="time">~25min</span><span class="route">宝安大道→深南大道</span></td>
+        <td><span class="tag-sm">1号线固戍站</span><span class="tag-sm">便宜</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://sz.zu.fang.com/house-a089-b02092/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 龙华区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>龙华区</h2>
+    <span class="badge dist">距达实大厦 12-15km</span>
+    <span class="badge">4 个房源</span>
+  </div>
+  <div class="district-desc">
+    被称为"福田后花园"，4号线直达福田。民治、白石龙一带离南山也不远，走南坪快速约 15-20 分钟。城中村和公寓选择多，性价比不错。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th style="width:120px">通勤</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">6</span></td>
+        <td class="name-cell">白石龙村</td>
+        <td>城中村</td>
+        <td>2015-2022</td>
+        <td>电梯/步梯</td>
+        <td>1500-2000</td>
+        <td><span class="score-pill score-mid">6.8</span></td>
+        <td class="info-cell"><span class="dist">~13km</span> · <span class="time">~18min</span><span class="route">南坪快速直达</span></td>
+        <td><span class="tag-sm">4号线白石龙站</span><span class="tag-sm">新楼带电梯</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2024_12/13/M16/7/a8440c89-bf5b-46d7-8257-c816de82e873.jpg" alt="白石龙村" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246831135.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">9</span></td>
+        <td class="name-cell">白石龙二区</td>
+        <td>城中村</td>
+        <td>2018-2023</td>
+        <td>电梯</td>
+        <td>1600-2000</td>
+        <td><span class="score-pill score-mid">6.5</span></td>
+        <td class="info-cell"><span class="dist">~13km</span> · <span class="time">~18min</span><span class="route">南坪快速直达</span></td>
+        <td><span class="tag-sm">较新改造区域</span></td>
+        <td class="img-cell"><img src="https://cdnsfb.soufunimg.com/sfb/houseverfiy/2024_12/13/M16/7/a9a78c93-75d1-462e-bb72-48cbb2cf3e6a.jpg" alt="白石龙二区" loading="lazy"></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/AGT_246831135.html" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">13</span></td>
+        <td class="name-cell">民治村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1300-1700</td>
+        <td><span class="score-pill score-low">5.8</span></td>
+        <td class="info-cell"><span class="dist">~14km</span> · <span class="time">~20min</span><span class="route">南坪快速/新区大道</span></td>
+        <td><span class="tag-sm">生活便利</span><span class="tag-sm">较热闹</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956098/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">16</span></td>
+        <td class="name-cell">樟坑村</td>
+        <td>城中村</td>
+        <td>2012-2020</td>
+        <td>步梯为主</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-low">5.2</span></td>
+        <td class="info-cell"><span class="dist">~15km</span> · <span class="time">~22min</span><span class="route">南坪快速/新区大道</span></td>
+        <td><span class="tag-sm">近深圳北站</span><span class="tag-sm">便宜</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz_xm2810956098/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 罗湖区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>罗湖区</h2>
+    <span class="badge dist">距达实大厦 20-25km</span>
+    <span class="badge">3 个房源</span>
+  </div>
+  <div class="district-desc">
+    深圳老城区，生活气息浓厚，租金相对便宜。但离南山较远，通勤约 30-40 分钟，不太推荐，除非预算特别紧张。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th style="width:120px">通勤</th>
+        <th>备注</th>
+        <th class="img-cell">实拍图</th>
+        <th style="width:70px">链接</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">黄贝岭村</td>
+        <td>城中村</td>
+        <td>2010-2018</td>
+        <td>步梯为主</td>
+        <td>1300-1800</td>
+        <td><span class="score-pill score-low">5.0</span></td>
+        <td class="info-cell"><span class="dist">~22km</span> · <span class="time">~35min</span><span class="route">滨河大道/深南大道</span></td>
+        <td><span class="tag-sm">3/5号线</span><span class="tag-sm">生活便利</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">布心村</td>
+        <td>城中村</td>
+        <td>2008-2015</td>
+        <td>步梯</td>
+        <td>1200-1600</td>
+        <td><span class="score-pill score-low">4.8</span></td>
+        <td class="info-cell"><span class="dist">~23km</span> · <span class="time">~38min</span><span class="route">滨河大道/深南大道</span></td>
+        <td><span class="tag-sm">5/7号线</span><span class="tag-sm">便宜</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge rank-other">—</span></td>
+        <td class="name-cell">笋岗村</td>
+        <td>城中村</td>
+        <td>2005-2015</td>
+        <td>步梯为主</td>
+        <td>1200-1700</td>
+        <td><span class="score-pill score-low">4.7</span></td>
+        <td class="info-cell"><span class="dist">~20km</span> · <span class="time">~32min</span><span class="route">滨河大道/深南大道</span></td>
+        <td><span class="tag-sm">7号线</span><span class="tag-sm">批发市场多</span><span class="tag-sm tag-warn">⚠️ 通勤远</span></td>
+        <td class="img-cell"><div class="img-placeholder">建议实地看房</div></td>
+        <td><a class="link-btn" href="https://m.fang.com/zf/sz/" target="_blank">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 宝安区 ==================== -->
+<div class="district">
+  <div class="district-header">
+    <h2>宝安区</h2>
+    <span class="badge dist">距达实大厦 10-15km</span>
+    <span class="badge">9 个房源</span>
+  </div>
+  <div class="district-desc">
+    深圳西部发展最快的区域，租金比南山低 20%-40%。<strong>西乡、坪洲一带沿宝安大道通勤非常顺畅</strong>，走宝安大道转深南大道，约 15-25 分钟到达实大厦。翻身、新安配套成熟，西乡、坪洲生活便利且价格便宜，是通勤的高性价比选择。
+  </div>
+  <table class="listing-table">
+    <thead>
+      <tr>
+        <th style="width:40px">排名</th>
+        <th>小区/楼房</th>
+        <th>类型</th>
+        <th>年代</th>
+        <th>电梯</th>
+        <th>租金(单间)</th>
+        <th>评分</th>
+        <th style="width:120px">通勤</th>
         <th>备注</th>
         <th class="img-cell">实拍图</th>
         <th style="width:70px">链接</th>
@@ -722,7 +1018,7 @@
         <th>电梯</th>
         <th>租金(单间)</th>
         <th>评分</th>
-        <th class="score-bar-cell">评分明细</th>
+        <th style="width:120px">通勤</th>
         <th>备注</th>
         <th class="img-cell">实拍图</th>
         <th style="width:70px">链接</th>
@@ -805,7 +1101,7 @@
         <th>电梯</th>
         <th>租金(单间)</th>
         <th>评分</th>
-        <th class="score-bar-cell">评分明细</th>
+        <th style="width:120px">通勤</th>
         <th>备注</th>
         <th class="img-cell">实拍图</th>
         <th style="width:70px">链接</th>
